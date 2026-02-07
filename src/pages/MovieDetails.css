@@ -1,0 +1,110 @@
+/* MAIN CONTAINER */
+.details-container {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 25px;
+  padding: 30px;
+  margin: auto;
+  max-width: 1200px;
+}
+
+/* LEFT IMAGE */
+.left-section img {
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0px 8px 20px rgba(0,0,0,0.3);
+  object-fit: cover;
+}
+
+/* RIGHT CONTENT */
+.right-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.right-section h2 {
+  font-size: 26px;
+}
+
+.right-section h3 {
+  font-size: 20px;
+}
+
+/* DESCRIPTION */
+.desc {
+  line-height: 1.6;
+  margin-top: 10px;
+}
+
+/* BUTTON GROUP */
+.btn-group {
+  display: flex;
+  gap: 15px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 576px) {
+
+  .details-container {
+    grid-template-columns: 1fr;
+    padding: 15px;
+    text-align: center;
+  }
+
+  .left-section img {
+    max-width: 100%;
+    margin: auto;
+  }
+
+  .right-section h2 {
+    font-size: 20px;
+  }
+
+  .right-section h3 {
+    font-size: 18px;
+  }
+
+  .desc {
+    font-size: 14px;
+  }
+
+  .btn-group {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .btn-group button {
+    width: 100%;
+  }
+}
+
+/* ================= TABLET ================= */
+
+@media (min-width: 577px) and (max-width: 992px) {
+
+  .details-container {
+    grid-template-columns: 250px 1fr;
+    padding: 20px;
+  }
+
+  .right-section h2 {
+    font-size: 22px;
+  }
+}
+
+/* ================= LARGE SCREEN ================= */
+
+@media (min-width: 1200px) {
+
+  .details-container {
+    max-width: 1300px;
+  }
+
+  .right-section h2 {
+    font-size: 28px;
+  }
+}
