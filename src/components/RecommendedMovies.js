@@ -1,17 +1,14 @@
 import React, { useState } from "react";
-import { Card, Row, Col } from "antd";
 import { useNavigate } from "react-router-dom";
 import "./RecommendedMovies.css";
 
 function RecommendedMovies({ movies }) {
-
   const [showAll, setShowAll] = useState(false);
   const navigate = useNavigate();
 
-  const visibleMovies = showAll ? movies : movies.slice(0, 12);
+  const visibleMovies = showAll ? movies : movies.slice(0, 10);
 
   return (
-
     <div className="recommended-container">
 
       <div className="recommended-header">
@@ -25,34 +22,27 @@ function RecommendedMovies({ movies }) {
         </span>
       </div>
 
-      <Row gutter={[10, 20]}>
-
+      <div className="movies-grid">
         {visibleMovies.map((movie) => (
+          <div
+            key={movie.id}
+            className="movie-card"
+            onClick={() => navigate(`/movie/${movie.id}`)}
+          >
+            <img
+              src={movie.image}
+              alt={movie.title}
+              className="movie-img"
+            />
 
-          <Col key={movie.id} xs={24} sm={12} md={8} lg={4}>
-
-            <Card
-              hoverable
-              onClick={() => navigate(`/movie/${movie.id}`)}
-              cover={
-                <img
-                  src={movie.image}
-                  alt={movie.title}
-                  className="movie-img"
-                />
-              }
-            >
-
-              <h2 className="movie-title"><strong>Movie:</strong> {movie.title}</h2>
-              <p className="movie-price"><strong>Price:</strong> ₹ {movie.ticketprice}</p>
-
-            </Card>
-
-          </Col>
-
+            <div className="movie-overlay">
+              <h3>{movie.title}</h3>
+              <p>₹ {movie.ticketprice}</p>
+              <button className="watch-btn">Book Now</button>
+            </div>
+          </div>
         ))}
-
-      </Row>
+      </div>
 
     </div>
   );

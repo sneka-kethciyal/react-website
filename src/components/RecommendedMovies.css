@@ -1,9 +1,12 @@
 /* ============================= */
-/* CONTAINER */
+/* DARK BACKGROUND */
 /* ============================= */
 
 .recommended-container {
-  padding: 12px 16px;
+  padding: 20px;
+  background-color: #141414;   /* Netflix dark */
+  color: #fff;
+  min-height: 100vh;
 }
 
 /* ============================= */
@@ -14,23 +17,18 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 16px; /* slightly reduced */
+  margin-bottom: 20px;
 }
 
 .recommended-header h2 {
-  font-size: 22px;
+  font-size: 24px;
   margin: 0;
 }
 
-/* ============================= */
-/* SEE MORE LINK */
-/* ============================= */
-
 .see-more-link {
-  color: #1677ff;
-  font-weight: 500;
+  color: #e50914; /* Netflix red */
   cursor: pointer;
-  font-size: 15px;
+  font-weight: 500;
 }
 
 .see-more-link:hover {
@@ -38,125 +36,129 @@
 }
 
 /* ============================= */
-/* MOVIE CARD & IMAGE */
+/* GRID */
 /* ============================= */
 
-.ant-card {
-  border-radius: 10px;
-  box-shadow: rgba(0, 0, 0, 0.56) 0px 22px 70px 4px;
+.movies-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 18px;
 }
 
-.ant-card:hover {
-  box-shadow: rgba(0, 0, 0, 0.17) 0px -23px 25px 0px inset, rgba(0, 0, 0, 0.15) 0px -36px 30px 0px inset, rgba(0, 0, 0, 0.1) 0px -79px 40px 0px inset, rgba(0, 0, 0, 0.06) 0px 2px 1px, rgba(0, 0, 0, 0.09) 0px 4px 2px, rgba(0, 0, 0, 0.09) 0px 8px 4px, rgba(0, 0, 0, 0.09) 0px 16px 8px, rgba(0, 0, 0, 0.09) 0px 32px 16px;
-  transform: translateY(-3px);
+/* ============================= */
+/* CARD */
+/* ============================= */
+
+.movie-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: transform 0.4s ease;
 }
+
+.movie-card:hover {
+  transform: scale(1.08);
+  z-index: 10;
+}
+
+/* ============================= */
+/* IMAGE */
+/* ============================= */
 
 .movie-img {
-  width: 400px;
+  width: 100%;
   height: 300px;
-  border-radius: 10px;
+
+  display: block;
 }
 
 /* ============================= */
-/* CARD BODY */
+/* OVERLAY */
 /* ============================= */
 
-.ant-card-body {
-  padding: 5px 6px; /* reduced for compact look */
+.movie-overlay {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(to top, rgba(0,0,0,0.9), rgba(0,0,0,0));
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.3s ease;
 }
 
-/* ============================= */
-/* MOVIE TEXT */
-/* ============================= */
+.movie-card:hover .movie-overlay {
+  opacity: 1;
+  transform: translateY(0);
+}
 
-.movie-title {
+.movie-overlay h3 {
+  margin: 0 0 5px;
   font-size: 16px;
-/* reduced spacing between image and price */
-  font-weight: 600;
 }
 
-.movie-price {
-  font-weight: bold;
-  color: #444;
-  margin-bottom: 2px; /* reduced space at bottom */
+.movie-overlay p {
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: #ccc;
 }
 
-/* ================================================= */
-/* LAPTOP (Below 1200px) */
-/* ================================================= */
+/* ============================= */
+/* BUTTON */
+/* ============================= */
+
+.watch-btn {
+  background-color: #e50914;
+  border: none;
+  padding: 6px 12px;
+  font-size: 13px;
+  color: #fff;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.watch-btn:hover {
+  background-color: #f40612;
+}
+
+/* ============================= */
+/* RESPONSIVE */
+/* ============================= */
 
 @media (max-width: 1200px) {
-  .movie-img {
-    height: 180px;
+  .movies-grid {
+    grid-template-columns: repeat(4, 1fr);
   }
 }
-
-/* ================================================= */
-/* SMALL LAPTOP (Below 992px) */
-/* ================================================= */
 
 @media (max-width: 992px) {
-  .movie-img {
-    height: 160px;
+  .movies-grid {
+    grid-template-columns: repeat(3, 1fr);
   }
-  .recommended-header h2 {
-    font-size: 20px;
+
+  .movie-img {
+    height: 260px;
   }
 }
-
-/* ================================================= */
-/* TABLET (Below 768px) */
-/* ================================================= */
 
 @media (max-width: 768px) {
+  .movies-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
   .movie-img {
-    height: 140px;
-  }
-  .recommended-container {
-    padding: 10px 12px;
-  }
-  .recommended-header h2 {
-    font-size: 19px;
+    height: 220px;
   }
 }
-
-/* ================================================= */
-/* LARGE MOBILE (Below 576px) */
-/* ================================================= */
 
 @media (max-width: 576px) {
-  .movie-img {
-    height: 120px;
+  .movies-grid {
+    grid-template-columns: 1fr;
   }
-  .ant-card-body {
-    padding: 8px 10px;
-  }
-  .movie-title {
-    font-size: 15px;
-    margin: 5px 0 2px;
-  }
-  .recommended-header h2 {
-    font-size: 18px;
-  }
-}
 
-/* ================================================= */
-/* SMALL MOBILE (Below 400px) */
-/* ================================================= */
-
-@media (max-width: 400px) {
   .movie-img {
-    height: 100px;
-  }
-  .recommended-container {
-    padding: 8px 10px;
-  }
-  .movie-title {
-    font-size: 14px;
-    margin: 4px 0 2px;
-  }
-  .movie-price {
-    font-size: 13px;
-    margin-bottom: 3px;
+    height: 250px;
   }
 }

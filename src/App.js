@@ -5,6 +5,7 @@ import Login from "./pages/Login";
 import Cart from "./pages/Cart";
 import MovieDetails from "./pages/MovieDetails";
 import ProtectedRoute from "./components/ProtectedRoute";
+
 function App() {
 
   return (

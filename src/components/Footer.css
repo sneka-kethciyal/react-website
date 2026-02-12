@@ -1,0 +1,99 @@
+/* ============================= */
+/* FOOTER MAIN */
+/* ============================= */
+
+.footer {
+  background-color: #111;  /* Dark theme */
+  color: #fff;
+  padding: 50px 20px 20px;
+  margin-top: 50px;
+}
+
+/* ============================= */
+/* CONTAINER GRID */
+/* ============================= */
+
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* ============================= */
+/* SECTIONS */
+/* ============================= */
+
+.footer-section h3 {
+  margin-bottom: 15px;
+  font-size: 18px;
+  color: #e50914; /* Netflix red */
+}
+
+.footer-section p {
+  font-size: 14px;
+  color: #ccc;
+  line-height: 1.6;
+}
+
+.footer-section ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-section ul li {
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: #bbb;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.footer-section ul li:hover {
+  color: #e50914;
+}
+
+/* ============================= */
+/* LOGO */
+/* ============================= */
+
+.footer-logo {
+  color: #e50914;
+  margin-bottom: 10px;
+  font-size: 24px;
+}
+
+/* ============================= */
+/* BOTTOM */
+/* ============================= */
+
+.footer-bottom {
+  text-align: center;
+  border-top: 1px solid #222;
+  margin-top: 40px;
+  padding-top: 15px;
+  font-size: 13px;
+  color: #888;
+}
+
+/* ============================= */
+/* RESPONSIVE */
+/* ============================= */
+
+@media (max-width: 992px) {
+  .footer-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 576px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .footer-section {
+    margin-bottom: 20px;
+  }
+}

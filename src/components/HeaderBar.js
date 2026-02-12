@@ -8,7 +8,7 @@ import "./HeaderBar.css";
 const { Header } = Layout;
 
 function HeaderBar({ onSearch }) {
-  const { cartCount } = useContext(CartContext); 
+  const { cartCount } = useContext(CartContext);
 
   return (
     <Header className="header-container">
@@ -17,8 +17,14 @@ function HeaderBar({ onSearch }) {
         <Col xs={16} sm={16} md={14} lg={16}>
           <div className="left-section">
             <Link to="/">
-              <img src="/assets/images/logo.png" alt="Logo" className="logo-img" style={{ cursor: "pointer" }} />
+              <img
+                src="/assets/images/logo.png"
+                alt="Logo"
+                className="logo-img"
+                style={{ cursor: "pointer" }}
+              />
             </Link>
+
             <input
               type="text"
               placeholder="Search movies..."
@@ -31,12 +37,20 @@ function HeaderBar({ onSearch }) {
         <Col xs={8} sm={8} md={10} lg={8} style={{ textAlign: "right" }}>
           <div className="buttons-wrapper">
             <Link to="/login">
-              <Button type="primary" icon={<UserOutlined />}>Login</Button>
+              <Button type="primary" icon={<UserOutlined />}>
+                Login
+              </Button>
             </Link>
 
             <Link to="/cart">
-              <Badge count={cartCount} size="small" style={{ backgroundColor: "#f5222d" }}>
-                <Button icon={<ShoppingCartOutlined />}>Cart</Button>
+              <Badge
+                count={cartCount}
+                size="small"
+                style={{ backgroundColor: "#f5222d" }}
+              >
+                <Button icon={<ShoppingCartOutlined />}>
+                  Cart
+                </Button>
               </Badge>
             </Link>
           </div>
